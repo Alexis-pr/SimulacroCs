@@ -1,0 +1,45 @@
+﻿@model SimulacroCS.DTOs.CitaDto
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+    <h2>Nueva Cita</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form method="post">
+
+        <select asp-for="MascotaId" class="form-control mb-2">
+            <option>Seleccione Mascota</option>
+            @foreach (var m in ViewBag.Mascotas)
+            {
+                <option value="@m.Id">@m.NamePet</option>
+            }
+        </select>
+
+        <select asp-for="PropietarioId" class="form-control mb-2">
+            <option>Seleccione Propietario</option>
+            @foreach (var p in ViewBag.Propietarios)
+            {
+                <option value="@p.Id">@p.NameOwner</option>
+            }
+        </select>
+
+        <select asp-for="VeterinarioId" class="form-control mb-2">
+            <option>Seleccione Veterinario</option>
+            @foreach (var v in ViewBag.Veterinarios)
+            {
+                <option value="@v.Id">@v.NameVet</option>
+            }
+        </select>
+
+        <input asp-for="Fecha" type="date" class="form-control mb-2" />
+        <input asp-for="HoraInicio" type="time" class="form-control mb-2" />
+        <input asp-for="HoraFin" type="time" class="form-control mb-3" />
+
+        <button class="btn btn-success">Guardar</button>
+    </form>
+</div>

@@ -1,0 +1,31 @@
+﻿@model SimulacroCS.DTOs.TratamientoDto
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+
+    <h2>Registrar Tratamiento</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form method="post">
+
+        <input type="hidden" asp-for="CitaId" />
+
+        <div class="mb-2">
+            <label>Diagnóstico</label>
+            <input asp-for="Diagnosis" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Observaciones</label>
+            <textarea asp-for="Observations" class="form-control"></textarea>
+        </div>
+
+        <button class="btn btn-success">Guardar</button>
+    </form>
+
+</div>

@@ -1,0 +1,32 @@
+﻿@model SimulacroCS.Models.Mascota
+
+<div class="container mt-4">
+
+    <h2>🐶 Historial de @Model.NamePet</h2>
+
+    <h5>Propietario: @Model.Propietario.NameOwner</h5>
+
+    <hr />
+
+    <h4>Citas</h4>
+
+    @foreach (var c in Model.Citas)
+    {
+        <div class="card mb-2 p-2">
+
+            <strong>Veterinario:</strong> @c.Veterinario.NameVet <br />
+            <strong>Fecha:</strong> @c.Fecha <br />
+            <strong>Estado:</strong> @c.Estado <br />
+
+            @if (c.Tratamiento != null)
+            {
+                <div class="mt-2">
+                    <strong>Diagnóstico:</strong> @c.Tratamiento.Diagnosis <br />
+                    <strong>Observaciones:</strong> @c.Tratamiento.Observations
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

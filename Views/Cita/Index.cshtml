@@ -1,0 +1,79 @@
+﻿@model List<SimulacroCS.Models.Cita>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+
+    <h2>📅 Gestión de Citas</h2>
+
+    <table class="table table-striped mt-3">
+
+        <thead>
+            <tr>
+                <th>Mascota</th>
+                <th>Veterinario</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        @foreach (var cita in Model)
+        {
+            <tr>
+
+                <td>@cita.Mascota.NamePet</td>
+                <td>@cita.Veterinario.NameVet</td>
+                <td>@cita.Fecha.ToShortDateString()</td>
+                <td>
+                    <span class="badge bg-info">@cita.Estado</span>
+                </td>
+
+                <td>
+
+                    <!-- 🔵 SI ESTÁ PROGRAMADA -->
+                    @if (cita.Estado == "Programada")
+                    {
+                        <a class="btn btn-success btn-sm"
+                           href="/Cita/CambiarEstado?id=@cita.Id&estado=Atendida">
+                           Atender
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+                           href="/Cita/CambiarEstado?id=@cita.Id&estado=No asistió">
+                           No asistió
+                        </a>
+                    }
+
+                    <!-- 🩺 SI YA ESTÁ ATENDIDA -->
+                    @if (cita.Estado == "Atendida")
+                    {
+                        <a class="btn btn-primary btn-sm"
+                           href="/Tratamiento/Crear?citaId=@cita.Id">
+                           Agregar Tratamiento
+                        </a>
+
+                        <a class="btn btn-dark btn-sm"
+                           href="/Historial/Mascota/@cita.MascotaId">
+                           Ver Historial
+                        </a>
+                    }
+
+                    <!-- 🔴 CANCELADA -->
+                    @if (cita.Estado == "Cancelada" || cita.Estado == "No asistió")
+                    {
+                        <span class="text-muted">Sin acciones</span>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+
+</div>

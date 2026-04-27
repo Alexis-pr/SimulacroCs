@@ -1,0 +1,35 @@
+﻿@model List<SimulacroCS.Models.Mascota>
+
+<div class="container mt-4">
+
+    <h2>📁 Historial Clínico</h2>
+
+    <table class="table table-bordered">
+
+        <thead>
+        <tr>
+            <th>Mascota</th>
+            <th>Propietario</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.NamePet</td>
+                <td>@m.Propietario.NameOwner</td>
+                <td>
+                    <a class="btn btn-primary btn-sm"
+                       href="/Historial/Mascota/@m.Id">
+                        Ver historial
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+
+    </table>
+
+</div>

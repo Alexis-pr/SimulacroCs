@@ -1,0 +1,37 @@
+﻿@model List<SimulacroCS.Models.Propietario>
+
+@{
+    ViewData["Title"] = "Propietarios";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+    <h2 class="mb-4">Lista de Propietarios</h2>
+
+    <a class="btn btn-primary mb-3" href="/Propietario/Crear">
+        + Nuevo Propietario
+    </a>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>Documento</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.DocumentOwner</td>
+                <td>@p.NameOwner</td>
+                <td>@p.PhoneOwner</td>
+                <td>@p.EmailOwner</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
